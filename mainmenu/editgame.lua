@@ -67,8 +67,8 @@ end
 function Edit:SelectorLimit()
     if self.selector <= 0 then
         self.selector = 0
-    elseif self.selector >=3 then
-        self.selector = 3
+    elseif self.selector >= 2 then
+        self.selector = 2
     end
 end
 
