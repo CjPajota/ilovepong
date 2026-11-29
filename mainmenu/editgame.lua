@@ -8,6 +8,7 @@ function Edit:load()
     self.Difficulty = 1
     self.difficultyname = ""
     self.fullscreen = "Fullscreen: "
+    self.fullscreenenabledinfo = "Disabled"
 end
 
 function Edit:update(dt)
@@ -25,6 +26,8 @@ function Edit:draw()
     love.graphics.print(self.music, 0,240)
     love.graphics.setFont(silkscreen)
     love.graphics.print(self.difficulty .. self.difficultyname, 0,280)
+    love.graphics.setFont(silkscreen)
+    love.graphics.print(self.fullscreen, 0,320)
 end
 
 function Edit:EnableDisable()
@@ -58,17 +61,17 @@ function Edit:SelectorSelected()
         self.difficulty = "Difficulty: "
     end
     if self.selector == 3 then
-        self.fullscreen = "> Fullscreen: "
+        self.fullscreen = "> Fullscreen: " .. self.fullscreenenabledinfo
     elseif self.selector ~= 3 then
-        self.fullscreen = "Fullscreen: "
+        self.fullscreen = "Fullscreen: " .. self.fullscreenenabledinfo
     end
 end
 
 function Edit:SelectorLimit()
     if self.selector <= 0 then
         self.selector = 0
-    elseif self.selector >= 2 then
-        self.selector = 2
+    elseif self.selector >= 3 then
+        self.selector = 3
     end
 end
 
@@ -88,6 +91,7 @@ function Edit:EnableDisableInput(key)
     Edit:EnableDisableMusic(key)
     Edit:DifficultyChangeInput(key)
     Edit:BackMenu(key)
+    Edit:FullscreenInput(key)
 end
 
 function Edit:EnabledDisableSound(key)
@@ -148,3 +152,23 @@ function Edit:DifficultyCondition()
         AI.rate = 0.2
     end
 end
+
+function Edit:FullscreenInput(key)
+    local isFullscreen = false
+    if key == "left" and self.selector == 3 then
+        Sounds:confirmsnd()
+        isFullscreen = false
+        love.window.setFullscreen(false)
+    elseif key == "right" and self.selector == 3 then
+        Sounds:confirmsnd()
+        isFullscreen = true
+        love.window.setFullscreen(true)
+    end
+    
+    if isFullscreen == true then
+        self.fullscreenenabledinfo = "Enabled"
+    else
+        self.fullscreenenabledinfo = "Disabled"
+    end
+end
+
