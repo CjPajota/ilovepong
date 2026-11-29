@@ -91,20 +91,20 @@ function Edit:EnableDisableInput(key)
 end
 
 function Edit:EnabledDisableSound(key)
-  if key == 'return' and Sounds.enabled == true and self.selector == 0 then
+  if key == 'left' and self.selector == 0 then
         Sounds:confirmsnd()
         Sounds.enabled = false
-    elseif key == 'return' and Sounds.enabled == false and self.selector == 0 then
+    elseif key == 'right' and self.selector == 0 then
         Sounds:confirmsnd()
         Sounds.enabled = true
     end
 end
 
 function Edit:EnableDisableMusic(key)
-    if key == "return" and Music.enabled == true and self.selector == 1 then
+    if key == "left" and self.selector == 1 then
         Sounds:confirmsnd()
         Music.enabled = false
-    elseif key == "return" and Music.enabled == false and self.selector == 1 then
+    elseif key == "right" and self.selector == 1 then
         Sounds:confirmsnd()
         Music.enabled = true
     end  
@@ -131,8 +131,8 @@ function Edit:DifficultyLimit()
     if self.Difficulty <=1 then
         self.Difficulty = 1
     end
-    if self.Difficulty >=2 then
-        self.Difficulty = 2
+    if self.Difficulty >= 3 then
+        self.Difficulty = 3
     end
 end
 

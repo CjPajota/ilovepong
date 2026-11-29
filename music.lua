@@ -21,6 +21,11 @@ if self.enabled == true then
         self:StopGameMusic(self.bgm)
     end
     end
+
+if self.enabled == false then
+    self:StopGameMusic(self.bgm)
+    self:StopGameMusic(self.menumus)
+end
 end
 
 function Music:PlayGameMusic(playMusic, volume)
