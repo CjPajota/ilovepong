@@ -25,8 +25,6 @@ function Edit:draw()
     love.graphics.print(self.music, 0,240)
     love.graphics.setFont(silkscreen)
     love.graphics.print(self.difficulty .. self.difficultyname, 0,280)
-    love.graphics.setFont(silkscreen)
-    love.graphics.print(self.fullscreen, 0,320)
 end
 
 function Edit:EnableDisable()
