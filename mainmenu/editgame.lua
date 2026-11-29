@@ -7,7 +7,7 @@ function Edit:load()
     self.selector = 0
     self.Difficulty = 1
     self.difficultyname = ""
-
+    self.fullscreen = "Fullscreen: "
 end
 
 function Edit:update(dt)
@@ -25,6 +25,8 @@ function Edit:draw()
     love.graphics.print(self.music, 0,240)
     love.graphics.setFont(silkscreen)
     love.graphics.print(self.difficulty .. self.difficultyname, 0,280)
+    love.graphics.setFont(silkscreen)
+    love.graphics.print(self.fullscreen, 0,320)
 end
 
 function Edit:EnableDisable()
@@ -57,13 +59,18 @@ function Edit:SelectorSelected()
     elseif self.selector ~= 2 then
         self.difficulty = "Difficulty: "
     end
+    if self.selector == 3 then
+        self.fullscreen = "> Fullscreen: "
+    elseif self.selector ~= 3 then
+        self.fullscreen = "Fullscreen: "
+    end
 end
 
 function Edit:SelectorLimit()
     if self.selector <= 0 then
         self.selector = 0
-    elseif self.selector >=2 then
-        self.selector = 2
+    elseif self.selector >=3 then
+        self.selector = 3
     end
 end
 
@@ -82,6 +89,7 @@ function Edit:EnableDisableInput(key)
     Edit:EnabledDisableSound(key)
     Edit:EnableDisableMusic(key)
     Edit:DifficultyChangeInput(key)
+    Edit:BackMenu(key)
 end
 
 function Edit:EnabledDisableSound(key)
@@ -102,6 +110,7 @@ function Edit:EnableDisableMusic(key)
         Sounds:confirmsnd()
         Music.enabled = true
     end  
+    
 end
 
 function Edit:DifficultyChangeInput(key)
@@ -124,8 +133,8 @@ function Edit:DifficultyLimit()
     if self.Difficulty <=1 then
         self.Difficulty = 1
     end
-    if self.Difficulty >=3 then
-        self.Difficulty = 3
+    if self.Difficulty >=2 then
+        self.Difficulty = 2
     end
 end
 
