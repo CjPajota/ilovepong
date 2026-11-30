@@ -1,4 +1,5 @@
 function love.conf(t)
+    t.window.version = "1.0.0"
     t.window.width = 640
     t.window.height = 480
     t.window.title = "I_LOVE_PONG!"
